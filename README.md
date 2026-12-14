@@ -1,6 +1,6 @@
 # IISER Mohali — Course Structure & Official Syllabi
 
-Official IISER Mohali course booklets and syllabus index for **Ayush Tripathi** (`ms23014@iisermohali.ac.in`), 4-Year BS (Honours) in Mathematics with Minor in Data Science (MS23 Batch).
+Official IISER Mohali course booklets and syllabus index for 4-Year BS (Honours) in Mathematics with Minor in Data Science (MS23 Batch).
 
 - **Live Index:** [ceviancontinued.github.io/iiser-syllabi](https://ceviancontinued.github.io/iiser-syllabi/)
 - **Odd Semester Course Booklet:** [1f-draft-COURSE CONTENTS.pdf](https://ceviancontinued.github.io/iiser-syllabi/1f-draft-COURSE%20CONTENTS.pdf)
