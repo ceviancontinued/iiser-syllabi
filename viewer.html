@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Syllabus Viewer — IISER Mohali</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <style>
+    :root {
+      --bg: #000000;
+      --surface: #0a0a0a;
+      --surface-hover: #141414;
+      --border: #1f1f1f;
+      --border-strong: #303030;
+      --text: #ececec;
+      --muted: #8a8a8a;
+      --accent: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(0, 0, 0, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+    }
+
+    .left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .back-link {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      padding: 6px 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: 5px;
+      background: var(--surface);
+      white-space: nowrap;
+    }
+
+    .back-link:hover {
+      background: var(--surface-hover);
+      border-color: var(--muted);
+    }
+
+    .doc-info {
+      min-width: 0;
+    }
+
+    .doc-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 44vw;
+    }
+
+    .doc-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    button, .dl-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 5px;
+      padding: 6px 10px;
+      font-size: 12.5px;
+      cursor: pointer;
+      text-decoration: none;
+      font-family: inherit;
+      line-height: 1.2;
+    }
+
+    button:hover:not(:disabled), .dl-btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--muted);
+    }
+
+    button:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .page-jump {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0 4px;
+    }
+
+    .page-jump input {
+      width: 54px;
+      background: var(--surface);
+      color: var(--accent);
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      padding: 5px 6px;
+      font-size: 12.5px;
+      text-align: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .sep {
+      width: 1px;
+      height: 18px;
+      background: var(--border);
+      margin: 0 4px;
+    }
+
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 16px 64px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .status-box {
+      width: 100%;
+      max-width: 680px;
+      margin-top: 40px;
+      padding: 20px 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 13.5px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .status-box a {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .page-card {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .page-label {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    canvas {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      background: #ffffff;
+      border-radius: 4px;
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.7);
+    }
+
+    @media (max-width: 640px) {
+      .doc-title { max-width: 72vw; }
+      .sep { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="left">
+      <a class="back-link" href="index.html">&larr; Course Structure</a>
+      <div class="doc-info">
+        <div class="doc-title" id="docTitle">Official IISER Mohali Syllabus</div>
+        <div class="doc-sub" id="docSub">Loading&hellip;</div>
+      </div>
+    </div>
+    <div class="controls">
+      <button id="prevBtn" title="Previous page (Left Arrow)">Prev</button>
+      <span class="page-jump">
+        p. <input id="pageInput" type="number" min="1" value="1" aria-label="Page number" />
+        <span id="totalPages">/ &mdash;</span>
+      </span>
+      <button id="nextBtn" title="Next page (Right Arrow)">Next</button>
+      <span class="sep"></span>
+      <button id="zoomOutBtn" title="Zoom out">&minus;</button>
+      <button id="zoomResetBtn" title="Reset zoom">100%</button>
+      <button id="zoomInBtn" title="Zoom in">+</button>
+      <span class="sep"></span>
+      <a class="dl-btn" id="dlBtn" href="#" download>Download PDF</a>
+    </div>
+  </div>
+
+  <main id="viewerMain">
+    <div class="status-box" id="statusBox">Loading official syllabus pages&hellip;</div>
+  </main>
+
+  <script>
+    const ALLOWED_FILES = new Set([
+      "1f-draft-COURSE CONTENTS.pdf",
+      "Course Booklet - Spring 2027.pdf"
+    ]);
+
+    const params = new URLSearchParams(window.location.search);
+    const rawFile = params.get("file") || "Course Booklet - Spring 2027.pdf";
+    const file = ALLOWED_FILES.has(rawFile) ? rawFile : null;
+    const titleParam = params.get("title") || "";
+    let startPage = Math.max(1, parseInt(params.get("page") || "1", 10) || 1);
+    let endPage = Math.max(startPage, parseInt(params.get("end") || String(startPage), 10) || startPage);
+    let zoom = 1.0;
+    let pdfDoc = null;
+    let renderToken = 0;
+
+    const mainEl = document.getElementById("viewerMain");
+    const titleEl = document.getElementById("docTitle");
+    const subEl = document.getElementById("docSub");
+    const pageInput = document.getElementById("pageInput");
+    const totalPagesEl = document.getElementById("totalPages");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const zoomResetBtn = document.getElementById("zoomResetBtn");
+    const dlBtn = document.getElementById("dlBtn");
+
+    function showError(msg, fileHref) {
+      mainEl.innerHTML = `<div class="status-box">${msg}${fileHref ? `<br><br><a href="${fileHref}">Open or download the PDF directly</a>` : ""}</div>`;
+      subEl.textContent = "Viewer fallback";
+    }
+
+    if (!file) {
+      showError("Invalid syllabus file requested.", null);
+    } else {
+      const encodedFile = encodeURI(file);
+      dlBtn.href = encodedFile;
+      dlBtn.setAttribute("download", file);
+      titleEl.textContent = titleParam || file;
+      document.title = (titleParam ? `${titleParam} — ` : "") + "IISER Mohali Syllabus";
+
+      if (typeof pdfjsLib === "undefined") {
+        showError("PDF viewer script could not load (blocked by network or offline).", encodedFile);
+      } else {
+        pdfjsLib.GlobalWorkerOptions.workerSrc =
+          "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+        pdfjsLib.getDocument({ url: encodedFile }).promise.then((doc) => {
+          pdfDoc = doc;
+          const total = doc.numPages;
+          pageInput.max = total;
+          totalPagesEl.textContent = `/ ${total}`;
+          startPage = Math.min(Math.max(1, startPage), total);
+          endPage = Math.min(Math.max(startPage, endPage), total);
+          renderRange(startPage, endPage);
+        }).catch((err) => {
+          showError(`Could not load "${file}": ${err.message}`, encodedFile);
+        });
+      }
+    }
+
+    async function renderRange(fromPage, toPage) {
+      if (!pdfDoc) return;
+      const token = ++renderToken;
+      startPage = fromPage;
+      endPage = toPage;
+
+      const total = pdfDoc.numPages;
+      pageInput.value = startPage;
+      prevBtn.disabled = startPage <= 1;
+      nextBtn.disabled = endPage >= total;
+      zoomResetBtn.textContent = `${Math.round(zoom * 100)}%`;
+
+      const pageText = startPage === endPage ? `Page ${startPage} of ${total}` : `Pages ${startPage}–${endPage} of ${total}`;
+      subEl.textContent = `${file} · ${pageText}`;
+
+      const url = new URL(window.location.href);
+      url.searchParams.set("page", String(startPage));
+      if (endPage > startPage) url.searchParams.set("end", String(endPage));
+      else url.searchParams.delete("end");
+      window.history.replaceState(null, "", url.toString());
+
+      mainEl.innerHTML = `<div class="status-box">Rendering ${pageText}&hellip;</div>`;
+
+      const frag = document.createDocumentFragment();
+      const maxCssWidth = Math.min(window.innerWidth - 36, 900);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+
+      for (let p = startPage; p <= endPage; p++) {
+        if (token !== renderToken) return;
+        const page = await pdfDoc.getPage(p);
+        const baseViewport = page.getViewport({ scale: 1 });
+        const fitScale = (maxCssWidth / baseViewport.width) * zoom;
+        const cssViewport = page.getViewport({ scale: fitScale });
+        const renderViewport = page.getViewport({ scale: fitScale * dpr });
+
+        const card = document.createElement("div");
+        card.className = "page-card";
+
+        const label = document.createElement("div");
+        label.className = "page-label";
+        label.textContent = `PDF Page ${p} / ${total}`;
+
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.floor(renderViewport.width);
+        canvas.height = Math.floor(renderViewport.height);
+        canvas.style.width = `${Math.floor(cssViewport.width)}px`;
+        canvas.style.height = `${Math.floor(cssViewport.height)}px`;
+
+        const ctx = canvas.getContext("2d");
+        await page.render({ canvasContext: ctx, viewport: renderViewport }).promise;
+        if (token !== renderToken) return;
+
+        card.appendChild(label);
+        card.appendChild(canvas);
+        frag.appendChild(card);
+      }
+
+      if (token !== renderToken) return;
+      mainEl.innerHTML = "";
+      mainEl.appendChild(frag);
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    prevBtn.addEventListener("click", () => {
+      if (pdfDoc && startPage > 1) renderRange(startPage - 1, startPage - 1);
+    });
+
+    nextBtn.addEventListener("click", () => {
+      if (pdfDoc && endPage < pdfDoc.numPages) renderRange(endPage + 1, endPage + 1);
+    });
+
+    pageInput.addEventListener("change", () => {
+      if (!pdfDoc) return;
+      const val = Math.min(Math.max(1, parseInt(pageInput.value, 10) || 1), pdfDoc.numPages);
+      renderRange(val, val);
+    });
+
+    document.getElementById("zoomInBtn").addEventListener("click", () => {
+      zoom = Math.min(2.0, +(zoom + 0.15).toFixed(2));
+      renderRange(startPage, endPage);
+    });
+
+    document.getElementById("zoomOutBtn").addEventListener("click", () => {
+      zoom = Math.max(0.6, +(zoom - 0.15).toFixed(2));
+      renderRange(startPage, endPage);
+    });
+
+    zoomResetBtn.addEventListener("click", () => {
+      zoom = 1.0;
+      renderRange(startPage, endPage);
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (document.activeElement === pageInput) return;
+      if (e.key === "ArrowLeft" && pdfDoc && startPage > 1) renderRange(startPage - 1, startPage - 1);
+      if (e.key === "ArrowRight" && pdfDoc && endPage < pdfDoc.numPages) renderRange(endPage + 1, endPage + 1);
+    });
+  </script>
+</body>
+</html>
