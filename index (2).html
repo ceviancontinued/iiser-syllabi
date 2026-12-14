@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ayush Tripathi — IISER Mohali Course Structure &amp; Syllabi</title>
+  <style>
+    :root {
+      --bg: #000000;
+      --surface: #0a0a0a;
+      --border: #1f1f1f;
+      --border-strong: #2e2e2e;
+      --text: #f5f5f5;
+      --muted: #8a8a8a;
+      --accent: #ffffff;
+      --link: #d4d4d4;
+      --link-hover: #ffffff;
+      --tag-bg: #141414;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
+    }
+
+    body {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 56px 24px 80px;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 28px;
+      margin-bottom: 36px;
+    }
+
+    .kicker {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 1.85rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin-bottom: 20px;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px 24px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .meta-grid strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .note {
+      margin-top: 20px;
+      padding: 12px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 2px solid var(--accent);
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .note strong {
+      color: var(--text);
+    }
+
+    .booklets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 8px 14px;
+      font-size: 0.84rem;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      text-decoration: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      background: #141414;
+    }
+
+    section {
+      margin-bottom: 44px;
+    }
+
+    h2 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    h3 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      margin: 22px 0 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 4px;
+    }
+
+    h3 span {
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    tr:hover td {
+      background: var(--surface);
+    }
+
+    .code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.84rem;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .cr {
+      text-align: center;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .sem {
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .rel {
+      color: var(--muted);
+    }
+
+    a {
+      color: var(--link);
+      text-decoration: underline;
+      text-decoration-color: #444444;
+      text-underline-offset: 3px;
+      transition: color 0.15s ease, text-decoration-color 0.15s ease;
+    }
+
+    a:hover {
+      color: var(--link-hover);
+      text-decoration-color: var(--accent);
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.74rem;
+      padding: 1px 6px;
+      border: 1px solid var(--border-strong);
+      border-radius: 3px;
+      color: var(--text);
+      background: var(--tag-bg);
+      margin-right: 4px;
+      white-space: nowrap;
+    }
+
+    ul.sem-list {
+      list-style: none;
+      margin-bottom: 8px;
+    }
+
+    ul.sem-list li {
+      padding: 5px 0;
+      font-size: 0.9rem;
+      display: flex;
+      gap: 12px;
+      border-bottom: 1px solid #111111;
+    }
+
+    ul.sem-list li:last-child {
+      border-bottom: none;
+    }
+
+    .course-meta {
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    footer {
+      margin-top: 56px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    @media (max-width: 640px) {
+      body { padding: 32px 16px 60px; }
+      h1 { font-size: 1.45rem; }
+      th, td { padding: 8px 6px; font-size: 0.82rem; }
+      .rel { display: none; }
+      th.rel-head { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="kicker">IISER Mohali · Course Structure &amp; Official Syllabi</p>
+    <h1>4-Year BS (Honours) in Mathematics with Minor in Data Science</h1>
+    <p class="subtitle">Ayush Tripathi · Batch of 2023 (MS23) · 163 Credits (Semesters I–VIII)</p>
+    <div class="meta-grid">
+      <div><strong>Email:</strong> ms23014@iisermohali.ac.in</div>
+      <div><strong>Major:</strong> Mathematics</div>
+      <div><strong>Minor:</strong> Data Science (16 Credits — Complete)</div>
+      <div><strong>Track:</strong> 4-Year BS (Honours) Exit Track</div>
+    </div>
+    <div class="note">
+      <strong>Note:</strong> Click any underlined course title to open its official IISER Mohali syllabus directly.
+    </div>
+    <div class="booklets">
+      <a class="btn" href="1f-draft-COURSE%20CONTENTS.pdf" target="_blank" rel="noopener">Full Odd Semester Booklet (PDF)</a>
+      <a class="btn" href="Course%20Booklet%20-%20Spring%202027.pdf" target="_blank" rel="noopener">Full Spring 2027 Booklet (PDF)</a>
+    </div>
+  </header>
+
+  <section>
+    <h2>1. Data Science &amp; Computing Courses</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Code</th>
+          <th>Course Title</th>
+          <th class="cr">Cr.</th>
+          <th>Sem</th>
+          <th class="rel-head">Category &amp; DS/AI Relevance</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="code">IDC101</td>
+          <td><a href="1f-draft-COURSE%20CONTENTS.pdf#page=108" target="_blank" rel="noopener">Introduction to Programming</a></td>
+          <td class="cr">2</td>
+          <td class="sem">Sem I</td>
+          <td class="rel">Core Computing — Python, algorithms, numerical methods</td>
+        </tr>
+        <tr>
+          <td class="code">IDC204</td>
+          <td><a href="https://www.iisermohali.ac.in/files/webfolders/courses-of-study-2023_Updated/node63.html" target="_blank" rel="noopener">Theory of Computation</a></td>
+          <td class="cr">2</td>
+          <td class="sem">Sem IV</td>
+          <td class="rel">Computing Elective — Automata, computability, complexity</td>
+        </tr>
+        <tr>
+          <td class="code">IDC409</td>
+          <td><a href="1f-draft-COURSE%20CONTENTS.pdf#page=111" target="_blank" rel="noopener">Introduction to Data Science &amp; AI</a></td>
+          <td class="cr">4</td>
+          <td class="sem">Sem V</td>
+          <td class="rel"><span class="tag">DS Minor · Mandatory</span> Data analytics, ML, optimization</td>
+        </tr>
+        <tr>
+          <td class="code">BIO606</td>
+          <td><a href="https://www.iisermohali.ac.in/files/webfolders/courses-of-study-2023_Updated/node144.html" target="_blank" rel="noopener">Biostatistics</a></td>
+          <td class="cr">4</td>
+          <td class="sem">Sem VI</td>
+          <td class="rel"><span class="tag">DS Minor · Elective</span> Statistical inference, regression</td>
+        </tr>
+        <tr>
+          <td class="code">IDC410</td>
+          <td><a href="https://www.iisermohali.ac.in/files/webfolders/courses-of-study-2023_Updated/node371.html" target="_blank" rel="noopener">Machine Learning</a></td>
+          <td class="cr">4</td>
+          <td class="sem">Sem VIII</td>
+          <td class="rel"><span class="tag">DS Minor · Mandatory</span> Deep learning, CNNs, RNNs, CUDA</td>
+        </tr>
+        <tr>
+          <td class="code">IDC402</td>
+          <td><a href="https://www.iisermohali.ac.in/files/webfolders/courses-of-study-2023_Updated/node364.html" target="_blank" rel="noopener">Nonlinear Dynamics, Chaos &amp; Complex Systems</a></td>
+          <td class="cr">4</td>
+          <td class="sem">Sem VIII</td>
+          <td class="rel"><span class="tag">DS Minor · Elective</span> Dynamical systems, iterated maps</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>2. Mathematical Foundations for Data Science &amp; AI</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Code</th>
+          <th>Course Title</th>
+          <th class="cr">Cr.</th>
+          <th>Sem</th>
+          <th class="rel-head">Relevance to DS &amp; AI</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="code">MTH101</td>
+          <td><a href="1f-draft-COURSE%20CONTENTS.pdf#page=37" target="_blank" rel="noopener">Basic Linear Algebra</a></td>
+          <td class="cr">3</td>
+          <td class="sem">Sem I</td>
+          <td class="rel">Matrices, vector spaces, eigenvalues, diagonalization</td>
+        </tr>
+        <tr>
+          <td class="code">MTH102</td>
+          <td><a href="Course%20Booklet%20-%20Spring%202027.pdf#page=118" target="_blank" rel="noopener">Probability and Statistics</a></td>
+          <td class="cr">3</td>
+          <td class="sem">Sem II</td>
+          <td class="rel">Distributions, CLT, MLE, hypothesis testing</td>
+        </tr>
+        <tr>
+          <td class="code">MTH201</td>
+          <td><a href="1f-draft-COURSE%20CONTENTS.pdf#page=3" target="_blank" rel="noopener">Differential and Integral Calculus</a></td>
+          <td class="cr">3</td>
+          <td class="sem">Sem III</td>
+          <td class="rel">Multivariable calculus, gradients, Lagrange multipliers</td>
+        </tr>
+        <tr>
+          <td class="code">MTH203</td>
+          <td><a href="1f-draft-COURSE%20CONTENTS.pdf#page=39" target="_blank" rel="noopener">Sequences and Series</a></td>
+          <td class="cr">2</td>
+          <td class="sem">Sem III</td>
+          <td class="rel">Convergence analysis, Cauchy criterion, infinite series</td>
+        </tr>
+        <tr>
+          <td class="code">MTH205</td>
+          <td><a href="Course%20Booklet%20-%20Spring%202027.pdf#page=120" target="_blank" rel="noopener">Analysis in One Variable</a></td>
+          <td class="cr">3</td>
+          <td class="sem">Sem IV</td>
+          <td class="rel">Continuity, differentiability, Taylor expansions</td>
+        </tr>
+        <tr>
+          <td class="code">MTH301</td>
+          <td><a href="https://www.iisermohali.ac.in/files/webfolders/courses-of-study-2023_Updated/node101.html" target="_blank" rel="noopener">Real Analysis</a></td>
+          <td class="cr">4</td>
+          <td class="sem">Sem V</td>
+          <td class="rel">Metric spaces, uniform convergence, multivariable theorems</td>
+        </tr>
+        <tr>
+          <td class="code">MTH302</td>
+          <td><a href="https://www.iisermohali.ac.in/files/webfolders/courses-of-study-2023_Updated/node102.html" target="_blank" rel="noopener">Linear Algebra</a></td>
+          <td class="cr">4</td>
+          <td class="sem">Sem V</td>
+          <td class="rel">Inner product spaces, spectral theorem, projections</td>
+        </tr>
+        <tr>
+          <td class="code">MTH303</td>
+          <td><a href="https://www.iisermohali.ac.in/files/webfolders/courses-of-study-2023_Updated/node103.html" target="_blank" rel="noopener">Set Theory and Logic</a></td>
+          <td class="cr">4</td>
+          <td class="sem">Sem V</td>
+          <td class="rel">Propositional &amp; first-order logic, formal reasoning</td>
+        </tr>
+        <tr>
+          <td class="code">MTH306</td>
+          <td><a href="https://www.iisermohali.ac.in/files/webfolders/courses-of-study-2023_Updated/node106.html" target="_blank" rel="noopener">Lebesgue Measure and Integration Theory</a></td>
+          <td class="cr">4</td>
+          <td class="sem">Sem VI</td>
+          <td class="rel">Measure theory, L<sup>p</sup> spaces, probability foundations</td>
+        </tr>
+        <tr>
+          <td class="code">MTH402</td>
+          <td><a href="https://www.iisermohali.ac.in/files/webfolders/courses-of-study-2023_Updated/node109.html" target="_blank" rel="noopener">Functional Analysis</a></td>
+          <td class="cr">4</td>
+          <td class="sem">Sem VII</td>
+          <td class="rel">Banach &amp; Hilbert spaces, kernel operators, spectral theory</td>
+        </tr>
+        <tr>
+          <td class="code">MTH405</td>
+          <td><a href="https://www.iisermohali.ac.in/files/webfolders/courses-of-study-2023_Updated/node266.html" target="_blank" rel="noopener">Probability Theory</a></td>
+          <td class="cr">4</td>
+          <td class="sem">Sem VII</td>
+          <td class="rel">Measure-theoretic probability, LLN, CLT, characteristic functions</td>
+        </tr>
+        <tr>
+          <td class="code">MTH409</td>
+          <td><a href="https://www.iisermohali.ac.in/files/webfolders/courses-of-study-2023_Updated/node270.html" target="_blank" rel="noopener">Discrete Mathematics</a></td>
+          <td class="cr">4</td>
+          <td class="sem">Sem VIII</td>
+          <td class="rel">Combinatorics, graph theory, decision/search trees</td>
+        </tr>
+        <tr>
+          <td class="code">MTH443</td>
+          <td><a href="Course%20Booklet%20-%20Spring%202027.pdf#page=135" target="_blank" rel="noopener">Game Theory</a></td>
+          <td class="cr">4</td>
+          <td class="sem">Sem VIII</td>
+          <td class="rel">Nash equilibria, Bayesian games, multi-agent decision theory</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>3. Complete Semester-Wise Course Structure (Semesters I–VIII)</h2>
+
+    <h3>Semester I <span>19 Credits · Completed</span></h3>
+    <ul class="sem-list">
+      <li><span class="code">MTH101</span> <span><a href="1f-draft-COURSE%20CONTENTS.pdf#page=37" target="_blank" rel="noopener">Basic Linear Algebra</a> <span class="course-meta">(3)</span></span></li>
+      <li><span class="code">IDC101</span> <span><a href="1f-draft-COURSE%20CONTENTS.pdf#page=108" target="_blank" rel="noopener">Introduction to Programming</a> <span class="course-meta">(2)</span></span></li>
+      <li><span class="code">PHY101</span> <span><a href="https://www.iisermohali.ac.in/files/webfolders/courses-of-study-2023_Updated/node49.html" target="_blank" rel="noopener">Mechanics</a> <span class="course-meta">(3)</span></span></li>
+      <li><span class="code">PHY111</span> <span><a href="https://www.iisermohali.ac.in/files/webfolders/courses-of-study-2023_Updated/node50.html" target="_blank" rel="noopener">Physics Lab I</a> <span class="course-meta">(1)</span></span></li>
+      <li><span class="code">CHM101</span> <span><a href="1f-draft-COURSE%20CONTENTS.pdf#page=18" target="_blank" rel="noopener">Basic Inorganic Chemistry</a> <span class="course-meta">(3)</span></span></li>
+      <li><span class="code">CHM111</span> <span><a href="https://www.iisermohali.ac.in/files/webfolders/courses-of-study-2023_Updated/node31.html" target="_blank" rel="noopener">Chemistry Lab I</a> <span class="course-meta">(1)</span></span></li>
+      <li><span class="code">BIO101</span> <span><a href="1f-draft-COURSE%20CONTENTS.pdf#page=1" target="_blank" rel="noopener">The Basis and Diversity of Life</a> <span class="course-meta">(3)</span></span></li>
+      <li><span class="code">BIO111</span> <span><a href="https://www.iisermohali.ac.in/files/webfolders/courses-of-study-2023_Updated/node22.html" target="_blank" rel="noopener">Biology Lab I</a> <span class="course-meta">(1)</span></span></li>
+      <li><span class="code">HSS101</span> <span><a href="1f-draft-COURSE%20CONTENTS.pdf#page=51" target="_blank" rel="noopener">Language Skills</a> <span class="course-meta">(2)</span></span></li>
+    </ul>
+
+    <h3>Semester II <span>19 Credits · Completed</span></h3>
+    <ul class="sem-list">
+      <li><span class="code">MTH102</span> <span><a href="Course%20Booklet%20-%20Spring%202027.pdf#page=118" target="_blank" rel="noopener">Probability and Statistics</a> <span class="course-meta">(3)</span></span></li>
+      <li><span class="code">PHY102</span> <span><a href="https://www.iisermohali.ac.in/files/webfolders/courses-of-study-2023_Updated/node51.html" target="_blank" rel="noopener">Electromagnetism</a> <span class="course-meta">(3)</span></span></li>
+      <li><span class="code">PHY112</span> <span><a href="https://www.iisermohali.ac.in/files/webfolders/courses-of-study-2023_Updated/node52.html" target="_blank" rel="noopener">Physics Lab II</a> <span class="course-meta">(1)</span></span></li>
+      <li><span class="code">CHM102</span> <span><a href="Course%20Booklet%20-%20Spring%202027.pdf#page=39" target="_blank" rel="noopener">Basic Organic Chemistry</a> <span class="course-meta">(3)</span></span></li>
+      <li><span class="code">CHM112</span> <span><a href="https://www.iisermohali.ac.in/files/webfolders/courses-of-study-2023_Updated/node33.html" target="_blank" rel="noopener">Chemistry Lab II</a> <span class="course-meta">(1)</span></span></li>
+      <li><span class="code">BIO102</span> <span><a href="https://www.iisermohali.ac.in/files/webfolders/courses-of-study-2023_Updated/node25.html" target="_blank" rel="noopener">Genetics and Evolution</a> <span class="course-meta">(3)</span></span></li>
+      <li><span class="code">BIO112</span> <span><a href="https://www.iisermohali.ac.in/files/webfolders/courses-of-study-2023_Updated/node24.html" target="_blank" rel="noopener">Biology Lab II</a> <span class="course-meta">(1)</span></span></li>
+      <li><span class="code">EES102</span> <span><a href="https://www.iisermohali.ac.in/files/webfolders/courses-of-study-2023_Updated/node67.html" target="_blank" rel="noopener">Introduction to Environmental Sciences</a> <span class="course-meta">(2)</span></span></li>
+      <li><span class="code">HSS102</span> <span><a href="Course%20Booklet%20-%20Spring%202027.pdf#page=90" target="_blank" rel="noopener">Concepts in Humanities and Social Sciences</a> <span class="course-meta">(2)</span></span></li>
+    </ul>
+
+    <h3>Semester III <span>18 Credits · Completed</span></h3>
+    <ul class="sem-list">
+      <li><span class="code">MTH201</span> <span><a href="1f-draft-COURSE%20CONTENTS.pdf#page=3" target="_blank" rel="noopener">Differential and Integral Calculus</a> <span class="course-meta">(3 · Math Pre-Major)</span></span></li>
+      <li><span class="code">MTH202</span> <span><a href="1f-draft-COURSE%20CONTENTS.pdf#page=38" target="_blank" rel="noopener">Elementary Number Theory</a> <span class="course-meta">(2 · Math Pre-Major)</span></span></li>
+      <li><span class="code">MTH203</span> <span><a href="1f-draft-COURSE%20CONTENTS.pdf#page=39" target="_blank" rel="noopener">Sequences and Series</a> <span class="course-meta">(2 · Math Pre-Major)</span></span></li>
+      <li><span class="code">CHM201</span> <span><a href="1f-draft-COURSE%20CONTENTS.pdf#page=20" target="_blank" rel="noopener">Introduction to Spectroscopic Methods</a> <span class="course-meta">(3 · Chem Pre-Major)</span></span></li>
+      <li><span class="code">CHM202</span> <span><a href="1f-draft-COURSE%20CONTENTS.pdf#page=21" target="_blank" rel="noopener">Chemical Thermodynamics</a> <span class="course-meta">(2 · Chem Pre-Major)</span></span></li>
+      <li><span class="code">CHM211</span> <span><a href="https://www.iisermohali.ac.in/files/webfolders/courses-of-study-2023_Updated/node35.html" target="_blank" rel="noopener">Chemistry Lab III</a> <span class="course-meta">(2 · Chem Pre-Major)</span></span></li>
+      <li><span class="code">HSS201</span> <span><a href="https://www.iisermohali.ac.in/files/webfolders/courses-of-study-2023_Updated/node41.html" target="_blank" rel="noopener">History of Science</a> <span class="course-meta">(2)</span></span></li>
+      <li><span class="code">IDC213</span> <span>Introduction to Palaeontology <span class="course-meta">(2 · IDC Elective)</span></span></li>
+    </ul>
+
+    <h3>Semester IV <span>19 Credits · Completed</span></h3>
+    <ul class="sem-list">
+      <li><span class="code">MTH204</span> <span><a href="Course%20Booklet%20-%20Spring%202027.pdf#page=119" target="_blank" rel="noopener">Symmetry</a> <span class="course-meta">(3 · Math Pre-Major)</span></span></li>
+      <li><span class="code">MTH205</span> <span><a href="Course%20Booklet%20-%20Spring%202027.pdf#page=120" target="_blank" rel="noopener">Analysis in One Variable</a> <span class="course-meta">(3 · Math Pre-Major)</span></span></li>
+      <li><span class="code">MTH206</span> <span><a href="Course%20Booklet%20-%20Spring%202027.pdf#page=121" target="_blank" rel="noopener">Introduction to Ordinary Differential Equations</a> <span class="course-meta">(2 · Math Pre-Major)</span></span></li>
+      <li><span class="code">CHM203</span> <span><a href="Course%20Booklet%20-%20Spring%202027.pdf#page=42" target="_blank" rel="noopener">Chemical Kinetics</a> <span class="course-meta">(3 · Chem Pre-Major)</span></span></li>
+      <li><span class="code">CHM204</span> <span><a href="Course%20Booklet%20-%20Spring%202027.pdf#page=43" target="_blank" rel="noopener">Electrochemistry, Colloids and Interfaces</a> <span class="course-meta">(3 · Chem Pre-Major)</span></span></li>
+      <li><span class="code">CHM212</span> <span><a href="https://www.iisermohali.ac.in/files/webfolders/courses-of-study-2023_Updated/node37.html" target="_blank" rel="noopener">Chemistry Lab IV</a> <span class="course-meta">(2 · Chem Pre-Major)</span></span></li>
+      <li><span class="code">IDC212</span> <span><a href="Course%20Booklet%20-%20Spring%202027.pdf#page=172" target="_blank" rel="noopener">Ethics in Research</a> <span class="course-meta">(1 · Pass/Fail)</span></span></li>
+      <li><span class="code">IDC204</span> <span><a href="https://www.iisermohali.ac.in/files/webfolders/courses-of-study-2023_Updated/node63.html" target="_blank" rel="noopener">Theory of Computation</a> <span class="course-meta">(2 · IDC Elective)</span></span></li>
+    </ul>
+
+    <h3>Semester V <span>20 Credits · Completed</span></h3>
+    <ul class="sem-list">
+      <li><span class="code">MTH301</span> <span><a href="https://www.iisermohali.ac.in/files/webfolders/courses-of-study-2023_Updated/node101.html" target="_blank" rel="noopener">Real Analysis</a> <span class="course-meta">(4)</span></span></li>
+      <li><span class="code">MTH302</span> <span><a href="https://www.iisermohali.ac.in/files/webfolders/courses-of-study-2023_Updated/node102.html" target="_blank" rel="noopener">Linear Algebra</a> <span class="course-meta">(4)</span></span></li>
+      <li><span class="code">MTH303</span> <span><a href="https://www.iisermohali.ac.in/files/webfolders/courses-of-study-2023_Updated/node103.html" target="_blank" rel="noopener">Set Theory and Logic</a> <span class="course-meta">(4)</span></span></li>
+      <li><span class="code">MTH304</span> <span><a href="https://www.iisermohali.ac.in/files/webfolders/courses-of-study-2023_Updated/node104.html" target="_blank" rel="noopener">Group Theory</a> <span class="course-meta">(4)</span></span></li>
+      <li><span class="code">IDC409</span> <span><a href="1f-draft-COURSE%20CONTENTS.pdf#page=111" target="_blank" rel="noopener">Introduction to Data Science &amp; AI</a> <span class="course-meta">(4 · DS Minor — Mandatory)</span></span></li>
+    </ul>
+
+    <h3>Semester VI <span>22 Credits · Completed</span></h3>
+    <ul class="sem-list">
+      <li><span class="code">MTH305</span> <span><a href="https://www.iisermohali.ac.in/files/webfolders/courses-of-study-2023_Updated/node105.html" target="_blank" rel="noopener">Complex Analysis</a> <span class="course-meta">(4)</span></span></li>
+      <li><span class="code">MTH306</span> <span><a href="https://www.iisermohali.ac.in/files/webfolders/courses-of-study-2023_Updated/node106.html" target="_blank" rel="noopener">Lebesgue Measure and Integration Theory</a> <span class="course-meta">(4)</span></span></li>
+      <li><span class="code">MTH307</span> <span><a href="https://www.iisermohali.ac.in/files/webfolders/courses-of-study-2023_Updated/node107.html" target="_blank" rel="noopener">Topology</a> <span class="course-meta">(4)</span></span></li>
+      <li><span class="code">MTH308</span> <span><a href="https://www.iisermohali.ac.in/files/webfolders/courses-of-study-2023_Updated/node108.html" target="_blank" rel="noopener">Rings and Modules</a> <span class="course-meta">(4)</span></span></li>
+      <li><span class="code">IDC352</span> <span>Science Communication <span class="course-meta">(2)</span></span></li>
+      <li><span class="code">BIO606</span> <span><a href="https://www.iisermohali.ac.in/files/webfolders/courses-of-study-2023_Updated/node144.html" target="_blank" rel="noopener">Biostatistics</a> <span class="course-meta">(4 · DS Minor — Elective)</span></span></li>
+    </ul>
+
+    <h3>Semester VII <span>24 Credits · Completed / Concluding</span></h3>
+    <ul class="sem-list">
+      <li><span class="code">MTH401</span> <span><a href="https://www.iisermohali.ac.in/files/webfolders/courses-of-study-2023_Updated/node110.html" target="_blank" rel="noopener">Ordinary Differential Equations</a> <span class="course-meta">(4)</span></span></li>
+      <li><span class="code">MTH402</span> <span><a href="https://www.iisermohali.ac.in/files/webfolders/courses-of-study-2023_Updated/node109.html" target="_blank" rel="noopener">Functional Analysis</a> <span class="course-meta">(4)</span></span></li>
+      <li><span class="code">MTH403</span> <span><a href="https://www.iisermohali.ac.in/files/webfolders/courses-of-study-2023_Updated/node111.html" target="_blank" rel="noopener">Fields and Galois Theory</a> <span class="course-meta">(4)</span></span></li>
+      <li><span class="code">MTH405</span> <span><a href="https://www.iisermohali.ac.in/files/webfolders/courses-of-study-2023_Updated/node266.html" target="_blank" rel="noopener">Probability Theory</a> <span class="course-meta">(4 · DE)</span></span></li>
+      <li><span class="code">MTH406</span> <span><a href="https://drive.google.com/file/d/1TlYBc93VQBszLsB7VQISZGAva8fQQzD5/view" target="_blank" rel="noopener">Manifolds</a> <span class="course-meta">(4 · DE)</span></span></li>
+      <li><span class="code">HSS640</span> <span><a href="https://www.iisermohali.ac.in/files/webfolders/courses-of-study-2023_Updated/node254.html" target="_blank" rel="noopener">Charlie Chaplin's Aesthetic Universe</a> <span class="course-meta">(4 · OE)</span></span></li>
+    </ul>
+
+    <h3>Semester VIII <span>22 Credits · Registered (Spring 2027)</span></h3>
+    <ul class="sem-list">
+      <li><span class="code">IDC452</span> <span><a href="Course%20Booklet%20-%20Spring%202027.pdf#page=182" target="_blank" rel="noopener">Presentation Skills</a> <span class="course-meta">(2)</span></span></li>
+      <li><span class="code">IDC410</span> <span><a href="https://www.iisermohali.ac.in/files/webfolders/courses-of-study-2023_Updated/node371.html" target="_blank" rel="noopener">Machine Learning</a> <span class="course-meta">(4 · DS Minor — Mandatory)</span></span></li>
+      <li><span class="code">IDC402</span> <span><a href="https://www.iisermohali.ac.in/files/webfolders/courses-of-study-2023_Updated/node364.html" target="_blank" rel="noopener">Nonlinear Dynamics, Chaos and Complex Systems</a> <span class="course-meta">(4 · DS Minor — Elective)</span></span></li>
+      <li><span class="code">MTH409</span> <span><a href="https://www.iisermohali.ac.in/files/webfolders/courses-of-study-2023_Updated/node270.html" target="_blank" rel="noopener">Discrete Mathematics</a> <span class="course-meta">(4 · DE)</span></span></li>
+      <li><span class="code">MTH443</span> <span><a href="Course%20Booklet%20-%20Spring%202027.pdf#page=135" target="_blank" rel="noopener">Game Theory</a> <span class="course-meta">(4 · DE)</span></span></li>
+      <li><span class="code">MTH422</span> <span><a href="https://www.iisermohali.ac.in/files/webfolders/courses-of-study-2023_Updated/node282.html" target="_blank" rel="noopener">Representations of Finite Groups</a> <span class="course-meta">(4 · DE)</span></span></li>
+    </ul>
+  </section>
+
+  <footer>
+    <span>Ayush Tripathi · IISER Mohali (MS23)</span>
+    <span>DE: Department Elective · OE: Open Elective · IDC: Interdisciplinary Course</span>
+  </footer>
+</body>
+</html>
